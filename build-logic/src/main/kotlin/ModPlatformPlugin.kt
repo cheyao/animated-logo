@@ -158,6 +158,8 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 				"discord_url" to prop("mod.discord_url"),
 				"dependencies" to dependencies
 			)
+			// Without this the task stays up to date when only these values change, leaving stale metadata in the jar
+			inputs.properties(props)
 
 			when {
 				isFabric -> {
@@ -349,6 +351,9 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 		projectId = project.prop("publish.curseforge")
 		accessToken = acesssToken
 		minecraftVersions.addAll(listOf(currentVersion) + additionalVersions)
+		// CurseForge requires an environment, this is a client only mod
+		clientRequired = true
+		serverRequired = false
 
 		deps.required.forEach { dep -> whenNotNull(dep.curseforge) { requires(it) } }
 		deps.optional.forEach { dep -> whenNotNull(dep.curseforge) { optional(it) } }

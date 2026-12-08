@@ -252,6 +252,11 @@ public class SplashOverlayMixin {
 	//? <1.20
 	//private void onAfterRenderLogo(PoseStack poseStack, int mouseX, int mouseY, float a, CallbackInfo ci)
 	{
+		//? ((1.21 || 1.21.2) && neoforge) || (1.20.1 && forge) {
+		/*// The early loading screen is rendered right before this and leaves the viewport at its own smaller size, which
+		// would squeeze the logo into the bottom left corner. The rest of the overlay's rendering is cancelled, so fix it here.
+		RenderSystem.viewport(0, 0, Minecraft.getInstance().getWindow().getWidth(), Minecraft.getInstance().getWindow().getHeight());
+		*///? }
 		//? >=1.20 {
 		int width = graphics.guiWidth();
 		int height = graphics.guiHeight();
