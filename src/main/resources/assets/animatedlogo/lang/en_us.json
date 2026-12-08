@@ -1,0 +1,8 @@
+{
+  "animatedlogo.config.title": "Animated Loading Screen",
+  "animatedlogo.config.category.general": "General",
+  "animatedlogo.config.volume": "Sound Volume",
+  "animatedlogo.config.volume.tooltip": "Volume of the loading screen sound, relative to the game's master and UI volume. 0% turns the sound off.",
+  "animatedlogo.config.animation_speed": "Animation Speed",
+  "animatedlogo.config.animation_speed.tooltip": "Playback speed of the logo animation. The sound always plays at normal speed."
+}

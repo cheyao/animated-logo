@@ -53,7 +53,7 @@ stonecutter parameters {
 		}
 
 		string(current.parsed >= "1.21") {
-			replace("tryBuild", "fromNamespaceAndPath")
+			replace(".tryBuild(", ".fromNamespaceAndPath(")
 		}
 	}
 }

@@ -16,6 +16,10 @@ platform {
 		required("forge") {
 			forgeVersionRange = "[1,)"
 		}
+		optional("cloth_config") {
+			slug("cloth-config")
+			environment = "client"
+		}
 	}
 }
 
@@ -53,6 +57,7 @@ dependencies {
 	annotationProcessor("org.spongepowered:mixin:${libs.versions.mixin.get()}:processor")
 
 	implementation(libs.moulberry.mixinconstraints)
+	modCompileOnly("maven.modrinth:cloth-config:${prop("deps.cloth-config")}")
 	jarJar(libs.moulberry.mixinconstraints)
 }
 

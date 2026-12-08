@@ -1,3 +1,10 @@
-- Fix crash on 26 & 26.1.1 neoforge
-- Fixed animation not playing on 26.1.2
-- Added support for 26.2
+- Added support for 26.3
+- Added a settings menu (requires [Cloth Config](https://modrinth.com/mod/cloth-config), optional) to change the sound volume and the animation speed
+  - Mod Menu on Fabric or the mods list on NeoForge, or edit `config/animatedlogo.properties`
+- The animation now plays once the game has finished loading, so it no longer stutters when Minecraft freezes while loading
+- The animation no longer speeds up on high refresh rate monitors
+- The loading sound now also respects the master volume, like every other sound
+- Fixed the game's loading finish callbacks being run repeatedly while waiting for the animation to end
+- Fixed the loading screen not waiting for the animation to finish on NeoForge 26.1.2+
+- Fixed the animation sometimes jumping back to the start when the sound started playing
+- Fixed the loading sound never releasing its audio line

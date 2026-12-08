@@ -24,6 +24,9 @@
   "entrypoints": {
     "main": [
       "${group}.${id}.platform.fabric.FabricEntrypoint"
+    ],
+    "modmenu": [
+      "${group}.${id}.platform.fabric.ModMenuIntegration"
     ]
   },
   "mixins": [

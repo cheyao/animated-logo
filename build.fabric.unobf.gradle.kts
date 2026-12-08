@@ -7,7 +7,8 @@ platform {
 	loader = "fabric"
 	dependencies {
 		required("minecraft") {
-			versionRange = ">=${prop("deps.minecraft")}"
+			versionRange = ">=${prop("deps.minecraft")}" +
+				(if (hasProperty("deps.minecraft-below")) " <${prop("deps.minecraft-below")}" else "")
 		}
 		required("fabric-api") {
 			slug("fabric-api")
@@ -16,7 +17,12 @@ platform {
 		required("fabricloader") {
 			versionRange = ">=${libs.fabric.loader.get().version}"
 		}
-		optional("modmenu") {}
+		optional("modmenu") {
+			slug("modmenu")
+		}
+		optional("cloth-config") {
+			slug("cloth-config")
+		}
 	}
 }
 
@@ -46,6 +52,9 @@ dependencies {
 	implementation(libs.moulberry.mixinconstraints)
 	include(libs.moulberry.mixinconstraints)
 	implementation("net.fabricmc.fabric-api:fabric-api:${prop("deps.fabric-api")}")
+	compileOnly("com.terraformersmc:modmenu:${prop("deps.modmenu")}")
+	compileOnly("maven.modrinth:cloth-config:${prop("deps.cloth-config")}")
+	localRuntime("maven.modrinth:cloth-config:${prop("deps.cloth-config")}")
 	localRuntime("com.terraformersmc:modmenu:${prop("deps.modmenu")}")
 }
 

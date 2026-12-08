@@ -9,9 +9,12 @@ displayName = "${name}"
 version = "${version}"
 displayURL = "${homepage_url}"
 modUrl = "${homepage_url}"
+# iconFile/iconBlur are used by NeoForge 26.3+, logoFile/logoBlur are kept for older versions which only read those
+iconFile = "assets/icon.png"
+iconBlur = false
 logoFile = "assets/icon.png"
-authors = "${authors}"
 logoBlur = false
+authors = "${authors}"
 credits = "${contributors}"
 
 description = '''${description}'''

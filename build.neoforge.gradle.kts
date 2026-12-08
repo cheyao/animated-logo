@@ -12,6 +12,10 @@ platform {
 		required("neoforge") {
 			forgeVersionRange = "[1,)"
 		}
+		optional("cloth_config") {
+			slug("cloth-config")
+			environment = "client"
+		}
 	}
 }
 
@@ -48,6 +52,7 @@ repositories {
 
 dependencies {
 	implementation(libs.moulberry.mixinconstraints)
+	compileOnly("maven.modrinth:cloth-config:${prop("deps.cloth-config")}")
 	jarJar(libs.moulberry.mixinconstraints)
 }
 
